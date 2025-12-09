@@ -1,0 +1,191 @@
+/* VAPORWAVE RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0a001a; /* Deep dark purple background */
+    background-image: 
+        linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 0, 255, 0.1) 1px, transparent 1px);
+    background-size: 30px 30px, 30px 30px; /* Creates a subtle grid */
+    color: #fff;
+    font-family: 'Orbitron', sans-serif; /* Futuristic font */
+    overflow-x: hidden;
+    text-align: center;
+}
+
+/* CRT SCANLINE EFFECT OVERLAY */
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.25) 50%
+    ), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 3px 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/* TYPOGRAPHY & GLITCH EFFECTS */
+h1.glitch-text {
+    font-family: 'Press Start 2P', cursive; /* Pixel font */
+    font-size: 4rem;
+    color: #00ffff;
+    text-shadow: 3px 3px 0px #ff00ff;
+    position: relative;
+    animation: glitch-skew 1s infinite linear alternate-reverse;
+}
+
+/* Creates the "doubled" text effect for the glitch */
+h1.glitch-text::before, h1.glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+h1.glitch-text::before {
+    left: 2px;
+    text-shadow: -2px 0 #ff00ff;
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim 2s infinite linear alternate-reverse;
+}
+
+h1.glitch-text::after {
+    left: -2px;
+    text-shadow: -2px 0 #00ffff;
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim2 2s infinite linear alternate-reverse;
+}
+
+.sub-glitch {
+    font-size: 2rem;
+    letter-spacing: 0.3rem;
+    background: -webkit-linear-gradient(#00ffff, #ff00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+}
+
+.tagline {
+    font-size: 1.2rem;
+    margin: 30px 0;
+    color: #d8b4fe;
+}
+
+/* IMAGE STYLES */
+.image-container {
+    margin: 30px auto;
+    width: 300px;
+    height: 300px;
+}
+
+.gopher-img {
+    width: 100%;
+    border-radius: 12px;
+    border: 3px solid #00ffff;
+    box-shadow: 0 0 20px #00ffff, 0 0 40px #ff00ff;
+}
+
+/* SECTIONS AND BOXES */
+.glow-box {
+    background: rgba(0,0,0,0.6);
+    border: 2px solid #00ffff;
+    padding: 25px;
+    margin: 40px 0;
+    border-radius: 8px;
+    box-shadow: 5px 5px 0px rgba(0, 255, 255, 0.3);
+    text-align: left;
+}
+
+.red-glow {
+    border-color: #ff00ff;
+    box-shadow: 5px 5px 0px rgba(255, 0, 255, 0.3);
+}
+
+h3 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: #00ffff;
+}
+
+ul { list-style-type: none; }
+li { margin-bottom: 10px; font-size: 1.1rem; }
+.label { color: #ff00ff; font-weight: bold; }
+
+/* BUTTONS */
+.cta-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;}
+
+.cyber-button {
+    padding: 15px 30px;
+    background-color: transparent;
+    border: 2px solid #00ffff;
+    color: #00ffff;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.cyber-button:hover {
+    background-color: #00ffff;
+    color: #000;
+    box-shadow: 0 0 30px #00ffff;
+}
+
+.telegram {
+    border-color: #ff00ff;
+    color: #ff00ff;
+}
+
+.telegram:hover {
+    background-color: #ff00ff;
+    box-shadow: 0 0 30px #ff00ff;
+}
+
+footer { margin-top: 50px; font-size: 0.8rem; opacity: 0.7; }
+
+/* ANIMATION KEYFRAMES (The Glitch Magic) */
+@keyframes glitch-skew {
+    0% { transform: skew(1deg); }
+    20% { transform: skew(-3deg); }
+    40% { transform: skew(2deg); }
+    60% { transform: skew(-1deg); }
+    80% { transform: skew(4deg); }
+    100% { transform: skew(0deg); }
+}
+@keyframes glitch-anim {
+  0% { clip: rect(20px, 9999px, 15px, 0); }
+  25% { clip: rect(90px, 9999px, 100px, 0); }
+  50% { clip: rect(10px, 9999px, 5px, 0); }
+  75% { clip: rect(45px, 9999px, 30px, 0); }
+  100% { clip: rect(80px, 9999px, 85px, 0); }
+}
+@keyframes glitch-anim2 {
+  0% { clip: rect(60px, 9999px, 70px, 0); }
+  25% { clip: rect(10px, 9999px, 20px, 0); }
+  50% { clip: rect(120px, 9999px, 130px, 0); }
+  75% { clip: rect(30px, 9999px, 40px, 0); }
+  100% { clip: rect(100px, 9999px, 110px, 0); }
+}
